@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>haven. — Quiet Homes to Rent or Own</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" id="brandReset">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">haven.</span>
+      </a>
+
+      <nav class="mode-switch" aria-label="Property mode">
+        <button class="mode-btn active" data-mode="all">All</button>
+        <button class="mode-btn" data-mode="rent">Rent</button>
+        <button class="mode-btn" data-mode="buy">Buy</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="nav-pill" id="btnSavedView" title="Saved properties">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20.5s-7.5-4.7-9.2-9.4C1.5 7.5 4 4.5 7.3 4.5c1.9 0 3.6 1 4.7 2.5 1.1-1.5 2.8-2.5 4.7-2.5 3.3 0 5.8 3 4.5 6.6-1.7 4.7-9.2 9.4-9.2 9.4z"/></svg>
+          <span>Saved</span>
+          <span class="badge-count" id="savedCount">0</span>
+        </button>
+
+        <button class="nav-pill" id="btnActivityView" title="Trips, tours, offers & messages">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+          <span>Activity</span>
+          <span class="badge-count" id="activityCount">0</span>
+        </button>
+
+        <button class="btn-soft" id="btnListProperty">
+          <span>+ List property</span>
+        </button>
+
+        <button class="avatar-btn" id="btnProfile" title="Profile settings">
+          <span id="userInitials">ML</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section with Ambient Looping Video Animation -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <video
+            id="heroVideo"
+            class="hero-video"
+            src="/videos/hero-ambient.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          ></video>
+          <div class="hero-veil"></div>
+
+          <div class="hero-content">
+            <div class="hero-top-row">
+              <div class="ambient-pill">
+                <span class="pulse-dot"></span>
+                <span id="heroReelLabel">Ambient motion · Linen Light Residence</span>
+              </div>
+
+              <div class="hero-video-controls">
+                <button class="glass-btn" id="btnHeroPlayPause" aria-label="Pause or play background film">
+                  <span id="heroPlayIcon">❚❚</span>
+                </button>
+                <div class="reel-dots" role="tablist" aria-label="Switch ambient reel">
+                  <button class="reel-chip active" data-video="/videos/hero-ambient.mp4" data-label="Linen Light Residence">Loft</button>
+                  <button class="reel-chip" data-video="/videos/tour-villa.mp4" data-label="Alabaster Courtyard Villa">Villa</button>
+                  <button class="reel-chip" data-video="/videos/tour-cabin.mp4" data-label="Misty Pine A-Frame">Cabin</button>
+                  <button class="reel-chip" data-video="/videos/tour-coastal.mp4" data-label="Horizon Glass Pavilion">Coast</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-copy">
+              <h1 class="hero-title">Quiet architecture to <em>stay</em> or <em>make yours</em>.</h1>
+              <p class="hero-sub">
+                Rent calm, light-filled spaces for a few nights—or schedule a private viewing and buy directly.
+              </p>
+            </div>
+
+            <!-- Unified Search Bar -->
+            <form class="search-bar" id="searchForm">
+              <div class="search-field search-where">
+                <label for="searchQuery">Where</label>
+                <input
+                  id="searchQuery"
+                  type="text"
+                  placeholder="Comporta, Kyoto, Copenhagen..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="search-divider"></div>
+
+              <div class="search-field" id="rentDatesGroup">
+                <label for="searchCheckIn">Check-in</label>
+                <input id="searchCheckIn" type="date" />
+              </div>
+
+              <div class="search-divider" id="rentDivider1"></div>
+
+              <div class="search-field" id="rentCheckOutGroup">
+                <label for="searchCheckOut">Check-out</label>
+                <input id="searchCheckOut" type="date" />
+              </div>
+
+              <div class="search-field hidden" id="buyBudgetGroup">
+                <label for="searchBudget">Max budget</label>
+                <select id="searchBudget">
+                  <option value="">Any price</option>
+                  <option value="800000">Up to $800k</option>
+                  <option value="1250000">Up to $1.25M</option>
+                  <option value="1750000">Up to $1.75M</option>
+                  <option value="2500000">Up to $2.5M</option>
+                </select>
+              </div>
+
+              <div class="search-divider"></div>
+
+              <div class="search-field search-guests">
+                <label for="searchGuests">Guests</label>
+                <div class="stepper">
+                  <button type="button" class="step-btn" id="guestMinus" aria-label="Decrease guests">−</button>
+                  <span id="guestCountDisplay">Any</span>
+                  <button type="button" class="step-btn" id="guestPlus" aria-label="Increase guests">+</button>
+                </div>
+              </div>
+
+              <button type="submit" class="search-submit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <span>Search</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category & Filter Toolbar -->
+    <section class="filter-section">
+      <div class="container filter-bar">
+        <div class="category-pills" id="categoryPills" role="tablist" aria-label="Property categories">
+          <button class="cat-pill active" data-cat="All">All spaces</button>
+          <button class="cat-pill" data-cat="Homes">Homes</button>
+          <button class="cat-pill" data-cat="Villas">Villas</button>
+          <button class="cat-pill" data-cat="Cabins">Cabins</button>
+          <button class="cat-pill" data-cat="Lofts">Lofts</button>
+          <button class="cat-pill" data-cat="Studios">Studios</button>
+        </div>
+
+        <div class="filter-controls">
+          <button class="control-pill" id="btnToggleAmenities">
+            <span>Amenities</span>
+            <span class="tiny-count hidden" id="amenityBadge">0</span>
+          </button>
+
+          <select class="control-select" id="sortSelect" aria-label="Sort listings">
+            <option value="recommended">Recommended</option>
+            <option value="price-asc">Price: Low to high</option>
+            <option value="price-desc">Price: High to low</option>
+            <option value="rating">Top rated</option>
+            <option value="newest">Newest listed</option>
+          </select>
+
+          <button class="control-pill" id="btnToggleMap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg>
+            <span id="mapToggleLabel">Map</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Amenity Drawer -->
+      <div class="container">
+        <div class="amenity-drawer hidden" id="amenityDrawer">
+          <div class="amenity-drawer-inner">
+            <span class="drawer-label">Filter by amenities:</span>
+            <div class="amenity-chips" id="amenityChips">
+              <button type="button" class="amenity-chip" data-amenity="Pool">Pool</button>
+              <button type="button" class="amenity-chip" data-amenity="Workspace">Workspace</button>
+              <button type="button" class="amenity-chip" data-amenity="Garden">Garden</button>
+              <button type="button" class="amenity-chip" data-amenity="Fireplace">Fireplace</button>
+              <button type="button" class="amenity-chip" data-amenity="Parking">Parking</button>
+              <button type="button" class="amenity-chip" data-amenity="Pet-friendly">Pet-friendly</button>
+              <button type="button" class="amenity-chip" data-amenity="Ocean view">Ocean view</button>
+              <button type="button" class="amenity-chip" data-amenity="EV charger">EV charger</button>
+            </div>
+            <button type="button" class="link-muted" id="btnClearFilters">Clear all</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Header & Active Saved Banner -->
+    <section class="listings-section">
+      <div class="container">
+        <div class="results-meta">
+          <p class="results-summary" id="resultsSummary">Loading properties…</p>
+          <button class="link-muted hidden" id="btnExitSaved">Show all properties</button>
+        </div>
+
+        <div class="workspace-grid" id="workspaceGrid">
+          <!-- Property Grid -->
+          <div class="property-grid" id="propertyGrid"></div>
+
+          <!-- Optional Minimal Interactive Map Panel -->
+          <aside class="map-panel hidden" id="mapPanel" aria-label="Property locations map">
+            <div class="map-header">
+              <div>
+                <h3>Locations overview</h3>
+                <p>Select a pin to preview or open</p>
+              </div>
+              <button class="icon-close" id="btnCloseMap" aria-label="Close map">×</button>
+            </div>
+            <div class="map-canvas" id="mapCanvas">
+              <svg class="map-topo" viewBox="0 0 400 320" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,70 Q110,35 210,80 T400,55" fill="none" stroke="#DFD9CF" stroke-width="1"/>
+                <path d="M0,145 Q130,115 240,160 T400,130" fill="none" stroke="#DFD9CF" stroke-width="1"/>
+                <path d="M0,225 Q100,260 220,210 T400,240" fill="none" stroke="#DFD9CF" stroke-width="1"/>
+                <circle cx="90" cy="180" r="65" fill="none" stroke="#E4DED4" stroke-width="1"/>
+                <circle cx="290" cy="120" r="85" fill="none" stroke="#E4DED4" stroke-width="1"/>
+              </svg>
+              <div id="mapPins"></div>
+            </div>
+            <div class="map-preview hidden" id="mapPreview"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">haven.</span>
+        <span class="footer-note">Calm spaces for temporary stays and lasting ownership.</span>
+      </div>
+      <div class="footer-links">
+        <button class="link-muted" id="footerRent">Browse rentals</button>
+        <button class="link-muted" id="footerBuy">Properties for sale</button>
+        <button class="link-muted" id="footerList">List your home</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Property Detail Modal (Video Tour + Gallery + Rent Booking + Buy Offer + Mortgage + Reviews) -->
+  <div class="modal-backdrop hidden" id="detailModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-detail" id="detailModal">
+      <button class="modal-close" id="closeDetailModal" aria-label="Close property details">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- List / Edit Property Modal -->
+  <div class="modal-backdrop hidden" id="listModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-medium">
+      <div class="modal-head">
+        <div>
+          <h2 id="listModalTitle">List a property</h2>
+          <p class="modal-sub">Publish a space for short stays, direct sale, or both.</p>
+        </div>
+        <button class="modal-close" id="closeListModal" aria-label="Close modal">×</button>
+      </div>
+
+      <form id="propertyForm" class="form-stack">
+        <input type="hidden" id="editPropId" value="" />
+
+        <div class="form-row">
+          <div class="field">
+            <label for="propTitle">Property title</label>
+            <input id="propTitle" type="text" required placeholder="e.g., Soft Cedar Courtyard House" />
+          </div>
+          <div class="field">
+            <label for="propLocation">City & country</label>
+            <input id="propLocation" type="text" required placeholder="e.g., Lisbon, Portugal" />
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="field">
+            <label for="propMode">Listing type</label>
+            <select id="propMode">
+              <option value="rent">For Rent</option>
+              <option value="buy">For Sale</option>
+              <option value="both">Rent & Buy</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="propCategory">Category</label>
+            <select id="propCategory">
+              <option value="Homes">Homes</option>
+              <option value="Villas">Villas</option>
+              <option value="Cabins">Cabins</option>
+              <option value="Lofts">Lofts</option>
+              <option value="Studios">Studios</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="propSqft">Area (sq ft)</label>
+            <input id="propSqft" type="number" min="200" value="1600" />
+          </div>
+        </div>
+
+        <div class="form-row" id="pricingRow">
+          <div class="field" id="rentPriceField">
+            <label for="propRentPrice">Nightly rate ($ USD)</label>
+            <input id="propRentPrice" type="number" min="20" placeholder="240" value="240" />
+          </div>
+          <div class="field hidden" id="salePriceField">
+            <label for="propSalePrice">Sale price ($ USD)</label>
+            <input id="propSalePrice" type="number" min="10000" placeholder="950000" />
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="field">
+            <label for="propBeds">Bedrooms</label>
+            <input id="propBeds" type="number" min="1" max="20" value="2" />
+          </div>
+          <div class="field">
+            <label for="propBaths">Bathrooms</label>
+            <input id="propBaths" type="number" min="1" max="20" step="0.5" value="2" />
+          </div>
+          <div class="field">
+            <label for="propGuests">Max guests</label>
+            <input id="propGuests" type="number" min="1" max="24" value="4" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Amenities</label>
+          <div class="checkbox-grid" id="propAmenitiesGrid">
+            <label class="check-pill"><input type="checkbox" value="Pool" /> Pool</label>
+            <label class="check-pill"><input type="checkbox" value="Workspace" checked /> Workspace</label>
+            <label class="check-pill"><input type="checkbox" value="Garden" checked /> Garden</label>
+            <label class="check-pill"><input type="checkbox" value="Fireplace" /> Fireplace</label>
+            <label class="check-pill"><input type="checkbox" value="Parking" /> Parking</label>
+            <label class="check-pill"><input type="checkbox" value="Pet-friendly" /> Pet-friendly</label>
+            <label class="check-pill"><input type="checkbox" value="Ocean view" /> Ocean view</label>
+            <label class="check-pill"><input type="checkbox" value="EV charger" /> EV charger</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="propPhotoUpload">Cover photo (optional upload)</label>
+            <input id="propPhotoUpload" type="file" accept="image/*" />
+            <span class="field-hint" id="photoUploadStatus">Uses calm architectural default if skipped.</span>
+          </div>
+          <div class="field">
+            <label for="propVideoUpload">Video tour (.mp4 / .webm, optional)</label>
+            <input id="propVideoUpload" type="file" accept="video/mp4,video/webm,video/quicktime" />
+            <span class="field-hint" id="videoUploadStatus">Uses animated ambient tour if skipped.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="propDescription">Description</label>
+          <textarea id="propDescription" rows="3" placeholder="Describe the light, materials, quiet surroundings, and neighborhood..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="cancelListModal">Cancel</button>
+          <button type="submit" class="btn-primary" id="submitPropBtn">Publish listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Activity Modal (Trips, Viewing Tours, Purchase Offers, Messages) -->
+  <div class="modal-backdrop hidden" id="activityModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-medium">
+      <div class="modal-head">
+        <div>
+          <h2>Activity & inquiries</h2>
+          <p class="modal-sub">Manage your confirmed stays, scheduled viewings, offers, and messages.</p>
+        </div>
+        <button class="modal-close" id="closeActivityModal" aria-label="Close activity modal">×</button>
+      </div>
+
+      <div class="tabs-bar" id="activityTabs">
+        <button class="tab-btn active" data-tab="bookings">Stays</button>
+        <button class="tab-btn" data-tab="offers">Tours & Offers</button>
+        <button class="tab-btn" data-tab="messages">Messages</button>
+      </div>
+
+      <div id="activityBody" class="activity-body"></div>
+    </div>
+  </div>
+
+  <!-- Profile Settings Modal -->
+  <div class="modal-backdrop hidden" id="profileModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-small">
+      <div class="modal-head">
+        <div>
+          <h2>Your profile</h2>
+          <p class="modal-sub">Used when reserving stays, submitting offers, or listing a home.</p>
+        </div>
+        <button class="modal-close" id="closeProfileModal" aria-label="Close profile">×</button>
+      </div>
+
+      <form id="profileForm" class="form-stack">
+        <div class="field">
+          <label for="profileName">Full name</label>
+          <input id="profileName" type="text" required />
+        </div>
+        <div class="field">
+          <label for="profileEmail">Email address</label>
+          <input id="profileEmail" type="email" required />
+        </div>
+        <div class="field">
+          <label for="profileBio">Short note</label>
+          <input id="profileBio" type="text" placeholder="Architect & slow-travel enthusiast" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="cancelProfileModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
